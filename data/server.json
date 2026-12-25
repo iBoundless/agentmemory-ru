@@ -1,0 +1,278 @@
+[
+[
+"^Working, but needs attention: ",
+"Работает, но есть замечания: "
+],
+[
+"^Not working correctly: ",
+"Работает с ошибками: "
+],
+[
+"^Everything is working[^.]*\\.?",
+"Все работает."
+],
+[
+"\\((\\d+) more items? below\\.\\)",
+"(ниже еще: $1)"
+],
+[
+"(\\S+) failed (\\d+) of (the last )?(\\d+) calls \\((\\d+)%\\)\\.",
+"$1: ошибок $2 из $4 вызовов ($5%)."
+],
+[
+"(\\S+) graph records exceed index limits; graph retrieval has partial coverage\\.",
+"Не поместились в индекс графа: $1. Поиск по графу неполный."
+],
+[
+"Compression calls your LLM provider\\. Check the provider key and model, or set AGENTMEMORY_AUTO_COMPRESS=false to use zero-LLM compression\\.",
+"Сжатие обращается к провайдеру LLM. Проверьте ключ и модель или задайте AGENTMEMORY_AUTO_COMPRESS=false, чтобы сжимать без LLM."
+],
+[
+"Summaries come from your LLM provider\\. Check the provider key, model name and rate limits in ~/\\.agentmemory/\\.env, then look for provider errors in the server log\\.",
+"Сводки пишет провайдер LLM. Проверьте ключ, модель и лимиты в ~/.agentmemory/.env, затем ошибки провайдера в журнале сервера."
+],
+[
+"Graph extraction calls your LLM provider\\. Check the provider key and model, or set GRAPH_EXTRACTION_ENABLED=false\\.",
+"Извлечение графа обращается к провайдеру LLM. Проверьте ключ и модель или задайте GRAPH_EXTRACTION_ENABLED=false."
+],
+[
+"Look for this function id in the server log to see the error\\.",
+"Найдите это имя функции в журнале сервера, чтобы увидеть ошибку."
+],
+[
+"The check uses the last 10 calls; POST /agentmemory/metrics/reset clears the counters after a fix\\.",
+"Проверка смотрит последние 10 вызовов; после исправления счетчики сбрасывает POST /agentmemory/metrics/reset."
+],
+[
+"Some records exceed graph index limits\\. Canonical data is retained; graph results report partial coverage\\.",
+"Часть записей не помещается в индекс графа. Сами данные на месте, но результаты по графу неполные."
+],
+[
+"The session store did not answer in time, so the search index was not checked for missing observations\\.",
+"Хранилище сессий не ответило вовремя, поэтому индекс не проверен на пропуски."
+],
+[
+"The check runs again on the next health update\\. If it keeps timing out, the store is overloaded: check the server log\\.",
+"Проверка повторится при следующем обновлении. Если не проходит постоянно, хранилище перегружено: посмотрите журнал сервера."
+],
+[
+"(\\d+) stored observations are not in the search index, so search cannot find them\\.",
+"Наблюдений нет в индексе, поиск их не видит: $1."
+],
+[
+"Restart agentmemory: the boot reconcile re-indexes observations missing from the snapshot\\.",
+"Перезапустите agentmemory: при запуске пропущенные наблюдения попадут в индекс."
+],
+[
+"The keyword index is still rebuilding from stored data, so the check for observations missing from search waits until it finishes\\.",
+"Индекс по словам еще строится, проверка на пропуски начнется после этого."
+],
+[
+"No action needed\\. The check runs on the next health update after the rebuild\\.",
+"Делать ничего не нужно, проверка пройдет сама."
+],
+[
+"(\\d+) documents are waiting for a vector embedding\\.",
+"Ждут векторов: $1."
+],
+[
+"LLM provider calls are paused after (\\d+) consecutive failures\\.",
+"Вызовы LLM приостановлены, ошибок подряд: $1."
+],
+[
+"Check the provider key and model in ~/\\.agentmemory/\\.env\\. Calls resume automatically once the provider answers again\\.",
+"Проверьте ключ и модель в ~/.agentmemory/.env. Вызовы возобновятся сами, когда провайдер ответит."
+],
+[
+"The health monitor reports a critical state\\.",
+"Монитор сообщает о критическом состоянии."
+],
+[
+"The health monitor reports a degraded state\\.",
+"Монитор сообщает о проблемах."
+],
+[
+"Check the server log, then restart agentmemory\\.",
+"Посмотрите журнал сервера и перезапустите agentmemory."
+],
+[
+"Check the server log for the cause\\.",
+"Причину смотрите в журнале сервера."
+],
+[
+"The health monitor has no snapshot yet or did not answer in time, so its state was not checked\\.",
+"Монитор еще не готов или не ответил вовремя, состояние не проверено."
+],
+[
+"The monitor writes a snapshot every 30 seconds after start\\. Wait a minute; if this stays, check the server log\\.",
+"Монитор пишет данные каждые 30 секунд после запуска. Подождите минуту; если не пройдет, посмотрите журнал сервера."
+],
+[
+"The vector index has unsaved changes from (.+?) ago\\.",
+"В векторном индексе есть несохраненные изменения, давность: $1."
+],
+[
+"The state store is not answering: the engine did not complete a state read in time, so nothing is being saved or read\\.",
+"Хранилище не отвечает: данные не сохраняются и не читаются."
+],
+[
+"Check the server log for engine errors, then restart agentmemory\\.",
+"Посмотрите ошибки движка в журнале сервера и перезапустите agentmemory."
+],
+[
+"Graph response is bounded\\. Filtered counts describe examined records; some nodes, edges or oversized fields may be omitted\\.",
+"Показана часть графа. Числа с отбором относятся к просмотренным записям; некоторые узлы, связи и длинные поля могли не войти."
+],
+[
+"^Knowledge graph extraction$",
+"Извлечение графа знаний"
+],
+[
+"^Extracts entities and relations from observations into a knowledge graph\\.",
+"Собирает из наблюдений сущности и связи в граф знаний."
+],
+[
+"^Memory consolidation$",
+"Консолидация памяти"
+],
+[
+"^Periodically summarizes sessions into semantic facts \\+ procedures\\.",
+"Периодически обобщает сессии в семантические факты и процедуры."
+],
+[
+"^LLM-powered observation compression$",
+"Сжатие наблюдений через LLM"
+],
+[
+"^Every observation is compressed by the LLM for richer summaries \\(costs tokens\\)\\. OFF uses zero-LLM synthetic compression\\.",
+"LLM сжимает каждое наблюдение, сводки получаются подробнее, но тратятся токены. Если выключено, сжатие идет без LLM."
+],
+[
+"^In-conversation context injection$",
+"Подстановка контекста в разговор"
+],
+[
+"^Hooks write recalled context into Claude Code's conversation\\. OFF captures in the background without injecting\\.",
+"Хуки добавляют найденное в памяти в разговор Claude Code. Если выключено, идет только запись в фоне."
+],
+[
+"^Set (\\w+)=(\\w+) and restart\\.$",
+"Задайте $1=$2 и перезапустите."
+],
+[
+"^Set (\\w+)=true and provide an LLM key(?:, then restart)?\\.$",
+"Задайте $1=true и ключ LLM, затем перезапустите."
+],
+[
+"^Semantic facts$",
+"Семантические факты"
+],
+[
+"^Procedures$",
+"Процедуры"
+],
+[
+"^Relations$",
+"Связи записей"
+],
+[
+"^Durable facts distilled from session summaries$",
+"Устойчивые факты из сводок сессий"
+],
+[
+"^Repeatable workflows, from finished sessions and from patterns that recur across sessions$",
+"Повторяющиеся порядки действий: из завершенных сессий и из шаблонов, общих для нескольких"
+],
+[
+"^Links between memories \\(supersedes, extends, contradicts\\)$",
+"Связи между записями (заменяет, дополняет, противоречит)"
+],
+[
+"Last run (\\d+) min ago",
+"Последний запуск $1 мин назад"
+],
+[
+"Last run (\\d+) h ago",
+"Последний запуск $1 ч назад"
+],
+[
+"Last run (\\d+) days ago",
+"Последний запуск $1 дн. назад"
+],
+[
+"Last run just now",
+"Последний запуск только что"
+],
+[
+"(\\d+) new facts\\.?",
+"новых фактов: $1."
+],
+[
+"(\\d+) new procedures\\.?",
+"новых процедур: $1."
+],
+[
+" failed: ",
+" с ошибкой: "
+],
+[
+"^Extracted from each finished session with a summary and 3\\+ observations\\. The cross-session pass also needs 2 pattern memories seen in 2\\+ sessions or saved 2\\+ times \\(you have (\\d+)\\)\\.",
+"Извлекаются из каждой завершенной сессии со сводкой и не менее чем 3 наблюдениями. Для общих процедур нужны еще 2 записи-шаблона из 2 и более сессий (сейчас $1)."
+],
+[
+"^None yet: links are saved when a memory updates or relates to another\\.",
+"Пока нет: связь появляется, когда одна запись обновляет другую или относится к ней."
+],
+[
+"^(\\d+) links saved\\.",
+"Сохранено связей: $1."
+],
+[
+"^Ready: runs when the next session ends\\.",
+"Готово: запустится после конца следующей сессии."
+],
+[
+"^Waiting: (\\d+) of 5 session summaries needed\\. A summary is written when a session ends\\.",
+"Ожидание: есть $1 из 5 нужных сводок. Сводка пишется в конце сессии."
+],
+[
+"^Frequently uses: ",
+"Часто встречается: "
+],
+[
+"^TypeScript project$",
+"Проект на TypeScript"
+],
+[
+"^Standard src/ directory structure$",
+"Обычная структура с папкой src/"
+],
+[
+"^Has test files$",
+"Есть файлы тестов"
+],
+[
+"^Graph$",
+"Граф"
+],
+[
+"^Dashboard$",
+"Обзор"
+],
+[
+"^Memories$",
+"Записи"
+],
+[
+"^Crystals$",
+"Кристаллы"
+],
+[
+"^Timeline$",
+"Сессии"
+],
+[
+"^Hooks$",
+"Хуки"
+]
+]

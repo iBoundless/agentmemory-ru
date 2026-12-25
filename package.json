@@ -1,0 +1,15 @@
+{
+  "name": "agentmemory-ru",
+  "version": "1.0.0",
+  "description": "Русский интерфейс для веб-страницы AgentMemory (Russian translation of the AgentMemory viewer)",
+  "license": "Apache-2.0",
+  "author": "iBoundless",
+  "repository": { "type": "git", "url": "git+https://github.com/iBoundless/agentmemory-ru.git" },
+  "keywords": ["agentmemory", "russian", "i18n", "translation"],
+  "bin": { "agentmemory-ru": "cli.js" },
+  "main": "lib/build.js",
+  "files": ["cli.js", "lib", "data", "NOTICE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "acorn": "^8.14.0" }
+}
